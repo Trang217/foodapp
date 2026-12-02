@@ -13,12 +13,12 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/reviews")
+@RequestMapping("/api/reviews")
 public class ReviewController {
     private final ReviewService reviewService;
 
     @PostMapping()
-    @PreAuthorize("isAuthenticate()")
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<Response<ReviewDTO>> createReview(@RequestBody @Valid ReviewDTO reviewDTO){
         return ResponseEntity.ok(reviewService.createReview(reviewDTO));
     }

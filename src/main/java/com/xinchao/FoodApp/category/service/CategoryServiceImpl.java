@@ -56,7 +56,7 @@ public class CategoryServiceImpl implements CategoryService{
 
     @Override
     public Response<CategoryDTO> getCategoryById(Long catId) {
-        log.info("inside addCategory");
+        log.info("inside getCategoryById");
         Category category = categoryRepository.findById(catId)
                 .orElseThrow(() -> new NotFoundException("category not found"));
         CategoryDTO categoryDTO = modelMapper.map(category, CategoryDTO.class);
@@ -69,7 +69,7 @@ public class CategoryServiceImpl implements CategoryService{
 
     @Override
     public Response<List<CategoryDTO>> getAllCategories() {
-        log.info("inside getCategoryById");
+        log.info("inside getAllCategories");
         List<Category> categoryList = categoryRepository.findAll();
         List<CategoryDTO> categoryDTOList = categoryList.stream()
                 .map(cat -> modelMapper.map(cat, CategoryDTO.class))

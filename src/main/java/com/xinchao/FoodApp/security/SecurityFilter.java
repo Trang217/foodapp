@@ -37,7 +37,8 @@ public class SecurityFilter {
                         "/api/auth/**" ,
                                   "/api/categories/**",
                                     "/api/reviews/**",
-                                "/api/roles/**").permitAll()
+                                "/api/roles/**",
+                                "/api/stripe/webhook").permitAll()
                         .anyRequest().authenticated())
                 .sessionManagement(mag -> mag.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(authFilter, UsernamePasswordAuthenticationFilter.class);

@@ -28,7 +28,7 @@ public class CategoryController {
         return ResponseEntity.ok(categoryService.getCategoryById(id));
     }
 
-    @PutMapping
+    @PutMapping("/update")
     @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Response<CategoryDTO>> updateCategories(@RequestBody CategoryDTO categoryDTO){
         return ResponseEntity.ok(categoryService.updateCategory(categoryDTO));

@@ -1,5 +1,6 @@
 package com.xinchao.FoodApp.payment.controller;
 
+import com.stripe.model.PaymentIntent;
 import com.xinchao.FoodApp.payment.dtos.PaymentDTO;
 import com.xinchao.FoodApp.payment.service.PaymentService;
 import com.xinchao.FoodApp.response.Response;
@@ -24,8 +25,8 @@ public class PaymentController {
 
 
     @PutMapping("/update")
-    public void updatePaymentForOrder(@RequestBody PaymentDTO paymentDTO){
-         paymentService.updatePaymentForOrder(paymentDTO);
+    public void updatePaymentForOrder(@RequestBody PaymentIntent paymentIntent){
+         paymentService.updatePaymentForOrder(paymentIntent);
     }
 
     @GetMapping("/all")

@@ -41,7 +41,7 @@ public class MenuController {
     @PutMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Response<MenuDTO>> updateMenu(@ModelAttribute MenuDTO menuDTO,
-                                                        @RequestPart(value = "imageFile", required = true) MultipartFile imageFile ){
+                                                        @RequestPart(value = "imageFile", required = false) MultipartFile imageFile ){
         menuDTO.setImageFile(imageFile);
         return ResponseEntity.ok(menuService.updateMenu(menuDTO));
     }

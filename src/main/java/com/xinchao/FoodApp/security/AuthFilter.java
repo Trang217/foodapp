@@ -50,11 +50,8 @@ public class AuthFilter extends OncePerRequestFilter { // là một bộ lọc d
              }
         }
 
-        try{
-            filterChain.doFilter(request, response);
-        }catch (Exception ex){
-           log.error(ex.getMessage());
-        }
+        filterChain.doFilter(request, response);
+
     }
 
     private String getTokenFromRequest(HttpServletRequest request) {
