@@ -36,6 +36,7 @@ public class SecurityFilter {
                 .authorizeHttpRequests(req -> req.requestMatchers(
                         "/api/auth/**" ,
                                   "/api/categories/**",
+                                 "/api/menu/**",
                                     "/api/reviews/**",
                                 "/api/roles/**",
                                 "/api/stripe/webhook").permitAll()

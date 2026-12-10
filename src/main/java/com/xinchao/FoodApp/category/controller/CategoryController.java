@@ -18,7 +18,6 @@ public class CategoryController {
     private final CategoryService categoryService;
 
     @GetMapping("/all")
-    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Response<List<CategoryDTO>>> getAllCategories(){
         return ResponseEntity.ok(categoryService.getAllCategories());
     }

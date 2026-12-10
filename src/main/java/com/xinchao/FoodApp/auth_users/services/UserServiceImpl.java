@@ -138,4 +138,37 @@ public class UserServiceImpl implements UserService{
                 .message("Account deactivate successfully")
                 .build();
     }
+
+    @Override
+    public Response<?> updateUserImage(MultipartFile imageFile) {
+        log.info("inside updateUserImage()");
+        if(imageFile == null || imageFile.isEmpty()){
+            throw new BadRequestException("image is required");
+        }
+
+        if (imageFile.getSize() > 5 * 1024 * 1024) {
+            throw new BadRequestException("Maximum image size is 5 MB");
+        }
+        // fetch current user
+        User user = getCurrentLogInUser();
+        String profileUrl = user.getProfileUrl();
+
+        // upload new image
+        String imageName = UUID.randomUUID().toString() + "_" + imageFile.getOriginalFilename();
+        URL newImageUrl = awss3Service.loadFile("profile/" + imageName, imageFile) ;
+        user.setProfileUrl(newImageUrl.toString());
+        userRepository.save(user);
+
+        // delete old image in cloud if it exists
+        if(profileUrl != null && !profileUrl.isEmpty()){
+            String keyName = profileUrl.substring(profileUrl.lastIndexOf("/") + 1);
+            awss3Service.deleteFile("profile/" + keyName);
+            log.info("delete old profile image from s3");
+        }
+
+        return Response.builder()
+                .statusCode(HttpStatus.OK.value())
+                .message("updated user image")
+                .build();
+    }
 }

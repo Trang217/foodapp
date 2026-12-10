@@ -40,4 +40,9 @@ public class UserController {
     public ResponseEntity<Response<?>> deactivateOwnAccount(){
         return ResponseEntity.ok(userService.deactivateOwnAccount());
     }
+
+    @PutMapping(value = "/profile-image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Response<?>> updateUserImage(@RequestPart(value="imageFile", required = true) MultipartFile imageFile){
+        return ResponseEntity.ok(userService.updateUserImage(imageFile));
+    }
 }
