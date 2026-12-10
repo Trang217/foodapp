@@ -1,5 +1,6 @@
 package com.xinchao.FoodApp.auth_users.services;
 
+import com.xinchao.FoodApp.auth_users.dtos.ChangePasswordDTO;
 import com.xinchao.FoodApp.auth_users.dtos.UserDTO;
 import com.xinchao.FoodApp.auth_users.entity.User;
 import com.xinchao.FoodApp.auth_users.repository.UserRepository;
@@ -169,6 +170,30 @@ public class UserServiceImpl implements UserService{
         return Response.builder()
                 .statusCode(HttpStatus.OK.value())
                 .message("updated user image")
+                .build();
+    }
+
+    @Override
+    public Response<?> changePassword(ChangePasswordDTO changePasswordDTO) {
+        log.info("inside changePassword");
+        User user = getCurrentLogInUser();
+        if(!passwordEncoder.matches(
+                changePasswordDTO.getCurrentPassword(),
+                user.getPassword()
+        )){
+            throw new BadRequestException("Your current password is incorrect");
+        }
+
+        if(changePasswordDTO.getCurrentPassword().equals(changePasswordDTO.getNewPassword())){
+            throw new BadRequestException("New password must be different from current password");
+        }
+
+        user.setPassword(passwordEncoder.encode(changePasswordDTO.getNewPassword()));
+        userRepository.save(user);
+
+        return Response.builder()
+                .statusCode(HttpStatus.OK.value())
+                .message("New password has been updated successfully")
                 .build();
     }
 }

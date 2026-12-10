@@ -1,8 +1,10 @@
 package com.xinchao.FoodApp.auth_users.controller;
 
+import com.xinchao.FoodApp.auth_users.dtos.ChangePasswordDTO;
 import com.xinchao.FoodApp.auth_users.dtos.UserDTO;
 import com.xinchao.FoodApp.auth_users.services.UserService;
 import com.xinchao.FoodApp.response.Response;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -44,5 +46,10 @@ public class UserController {
     @PutMapping(value = "/profile-image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Response<?>> updateUserImage(@RequestPart(value="imageFile", required = true) MultipartFile imageFile){
         return ResponseEntity.ok(userService.updateUserImage(imageFile));
+    }
+
+    @PutMapping("/change-password")
+    public ResponseEntity<Response<?>> changePassword(@Valid @RequestBody ChangePasswordDTO changePasswordDTO){
+        return ResponseEntity.ok(userService.changePassword(changePasswordDTO));
     }
 }

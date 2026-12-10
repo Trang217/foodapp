@@ -1,5 +1,6 @@
 package com.xinchao.FoodApp.auth_users.services;
 
+import com.xinchao.FoodApp.auth_users.dtos.ChangePasswordDTO;
 import com.xinchao.FoodApp.auth_users.dtos.UserDTO;
 import com.xinchao.FoodApp.auth_users.entity.User;
 import com.xinchao.FoodApp.response.Response;
@@ -14,4 +15,5 @@ public interface UserService {
     Response<?> updateOwnAccount(UserDTO userDTO);
     Response<?> deactivateOwnAccount();
     Response<?> updateUserImage(MultipartFile imageFile);
+    Response<?> changePassword(ChangePasswordDTO changePasswordDTO);
 }
