@@ -17,5 +17,6 @@ public class CartDTO {
     private Long menuId;
     private int quantity;
     private BigDecimal totalAmount;
+    private BigDecimal deliveryFee;
 
 }

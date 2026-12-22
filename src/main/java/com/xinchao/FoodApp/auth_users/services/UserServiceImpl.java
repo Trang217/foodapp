@@ -196,4 +196,36 @@ public class UserServiceImpl implements UserService{
                 .message("New password has been updated successfully")
                 .build();
     }
+
+    @Override
+    public Response<?> updateAccountInfo(UserDTO userDTO) {
+        log.info("inside updateAccountInfo()");
+        // fetch current login user
+        User user = getCurrentLogInUser();
+        // update user detail
+        if(userDTO.getName() != null) {
+            user.setName(userDTO.getName());
+        }
+        if(userDTO.getAddress() != null) {
+            user.setAddress(userDTO.getAddress());
+        }
+        if(userDTO.getPhoneNumber() != null) {
+            user.setPhoneNumber(userDTO.getPhoneNumber());
+        }
+
+        if(userDTO.getEmail() != null && !userDTO.getEmail().equals(user.getEmail())) {
+            // check if the new email is already taken
+            if(userRepository.existsByEmail(userDTO.getEmail())){
+                throw new BadRequestException("Email already exist");
+            }
+            user.setEmail(userDTO.getEmail());
+        }
+        // save the user
+        userRepository.save(user);
+
+        return Response.builder()
+                .statusCode(HttpStatus.OK.value())
+                .message("user updated partly ok")
+                .build();
+    }
 }

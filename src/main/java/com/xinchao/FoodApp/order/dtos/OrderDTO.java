@@ -29,4 +29,6 @@ public class OrderDTO {
 
     private List<OrderItemDTO> orderItems;
 
+    private BigDecimal deliveryFee;
+
 }

@@ -14,6 +14,7 @@ import com.xinchao.FoodApp.response.Response;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,6 +34,9 @@ public class CartServiceImpl implements CartService{
     private final MenuRepository menuRepository;
     private final UserService userService;
     private final ModelMapper modelMapper;
+
+    @Value("${app.delivery.fee}")
+    private BigDecimal deliveryFee;
 
     @Override
     public Response<?> addItemToCart(CartDTO cartDTO) {
@@ -130,7 +134,40 @@ public class CartServiceImpl implements CartService{
                 .message("decrease cart item successfully")
                 .build();
     }
+    @Override
+    @Transactional(readOnly = true)
+    public Response<CartDTO> getShoppingCart() {
+        log.info("inside getShoppingCart");
+        User user = userService.getCurrentLogInUser();
+        Cart cart = cartRepository.findByUser_Id(user.getId())
+                .orElseThrow(()-> new NotFoundException("Cart not found"));
 
+        List<CartItem> cartItems = cart.getCartItems();
+        CartDTO cartDTO = modelMapper.map(cart, CartDTO.class);
+        // Calculate total amount
+        BigDecimal totalAmount = BigDecimal.ZERO;
+        BigDecimal fee = BigDecimal.ZERO;
+
+        if(cartItems != null && !cartItems.isEmpty()){
+            for(CartItem item : cartItems ){
+                totalAmount = totalAmount.add(item.getSubTotal());
+            }
+            fee = deliveryFee;
+        }
+        cartDTO.setDeliveryFee(fee);
+        cartDTO.setTotalAmount(totalAmount.add(fee));
+        // remove the reviews from the response
+        if(cartDTO.getCartItems() != null){
+            cartDTO.getCartItems()
+                    .forEach(item -> item.getMenu().setReviews(null));
+        }
+
+        return Response.<CartDTO>builder()
+                .statusCode(HttpStatus.OK.value())
+                .message("retrieve cart successfully")
+                .data(cartDTO)
+                .build();
+    }
     @Override
     public Response<?> removeItem(Long cartItemId) {
         log.info("inside removeItem");
@@ -155,36 +192,7 @@ public class CartServiceImpl implements CartService{
                 .build();
     }
 
-    @Override
-    @Transactional(readOnly = true)
-    public Response<CartDTO> getShoppingCart() {
-        log.info("inside getShoppingCart");
-        User user = userService.getCurrentLogInUser();
-        Cart cart = cartRepository.findByUser_Id(user.getId())
-                .orElseThrow(()-> new NotFoundException("Cart not found"));
 
-        List<CartItem> cartItems = cart.getCartItems();
-        CartDTO cartDTO = modelMapper.map(cart, CartDTO.class);
-        // Calculate total amount
-        BigDecimal totalAmount = BigDecimal.ZERO;
-        if(cartItems != null){
-            for(CartItem item : cartItems ){
-                totalAmount = totalAmount.add(item.getSubTotal());
-            }
-        }
-        cartDTO.setTotalAmount(totalAmount);
-        // remove the reviews from the response
-        if(cartDTO.getCartItems() != null){
-           cartDTO.getCartItems()
-                   .forEach(item -> item.getMenu().setReviews(null));
-        }
-
-        return Response.<CartDTO>builder()
-                .statusCode(HttpStatus.OK.value())
-                .message("retrieve cart successfully")
-                .data(cartDTO)
-                .build();
-    }
 
     @Override
     public Response<?> clearShoppingCart() {

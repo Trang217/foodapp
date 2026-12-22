@@ -16,4 +16,5 @@ public interface UserService {
     Response<?> deactivateOwnAccount();
     Response<?> updateUserImage(MultipartFile imageFile);
     Response<?> changePassword(ChangePasswordDTO changePasswordDTO);
+    Response<?> updateAccountInfo(UserDTO userDTO);
 }

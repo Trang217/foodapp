@@ -52,6 +52,8 @@ public class OrderServiceImpl implements OrderService{
     private final CartService cartService;
     private final CartRepository cartRepository;
     private final UserService userService;
+    @Value("${app.delivery.fee}")
+    private BigDecimal deliveryFee;
 
     @Value("${base.payment.link}")
     private String basePaymentLink;
@@ -95,7 +97,8 @@ public class OrderServiceImpl implements OrderService{
         Order order = Order.builder()
                 .user(customer)
                 .orderItems(orderItems)
-                .totalAmount(totalAmount)
+                .deliveryFee(deliveryFee)
+                .totalAmount(totalAmount.add(deliveryFee))
                 .orderDate(LocalDateTime.now())
                 .orderStatus(OrderStatus.INITIALIZED)
                 .paymentStatus(PaymentStatus.PENDING)

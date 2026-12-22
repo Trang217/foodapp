@@ -48,8 +48,13 @@ public class UserController {
         return ResponseEntity.ok(userService.updateUserImage(imageFile));
     }
 
-    @PutMapping("/change-password")
+    @PatchMapping("/change-password")
     public ResponseEntity<Response<?>> changePassword(@Valid @RequestBody ChangePasswordDTO changePasswordDTO){
         return ResponseEntity.ok(userService.changePassword(changePasswordDTO));
+    }
+
+    @PatchMapping("/update-account")
+    public ResponseEntity<Response<?>> updateAccountPartly(@RequestBody UserDTO userDTO){
+        return ResponseEntity.ok(userService.updateAccountInfo(userDTO));
     }
 }
