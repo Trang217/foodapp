@@ -117,6 +117,7 @@ public class OrderServiceImpl implements OrderService{
         log.info("send email and complete");
         return Response.builder()
                 .statusCode(HttpStatus.OK.value())
+                .data(savedOrder.getId())
                 .message("Your order has been received! We have sent a secure payment link to your email. Please proceed the payment to confirm your order!")
                 .build();
     }
